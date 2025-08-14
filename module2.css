@@ -1,0 +1,80 @@
+/********** General Styles **********/
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+h1 {
+    text-align: center;
+}
+
+.row {
+    width: 100%;
+}
+
+.section {
+    position: relative;
+    border: 1px solid black;
+    /* You will need to add margin and padding here to match the mockup's spacing */
+    margin: 10px;
+}
+
+.section p {
+    /* Add padding here to prevent text from overlapping the title */
+    padding-top: 25px; 
+}
+
+.section-title {
+    position: absolute;
+    top: 0;
+    right: 0;
+    border: 1px solid black;
+    /* You will need to add padding here */
+    padding: 5px 15px; 
+}
+
+/* Add your background colors for the sections and titles here */
+/* For example: */
+.chicken { background-color: #f4d03f; }
+.beef { background-color: #d1b19a; }
+.sushi { background-color: #a7d3c5; }
+
+/********** Desktop Layout (>= 992px) **********/
+@media (min-width: 992px) {
+    .section {
+        float: left;
+        /* Calculate and set the width in percentages for 3 equal columns */
+        width: 33.33%;
+    }
+}
+
+/********** Tablet Layout (768px to 991px) **********/
+@media (min-width: 768px) and (max-width: 991px) {
+    .section {
+        float: left;
+    }
+    .section:nth-child(1), .section:nth-child(2) {
+        /* Calculate and set the width in percentages for 2 equal columns */
+        width: 50%;
+    }
+    .section:nth-child(3) {
+        /* The third section takes up the full width */
+        width: 100%;
+    }
+}
+
+/********** Mobile Layout (<= 767px) **********/
+/* This is the default layout, no media query is strictly needed if your default styles handle it */
+/* However, you can add one for clarity */
+@media (max-width: 767px) {
+    .section {
+        float: left;
+        /* Each section takes up the full width */
+        width: 100%;
+    }
+}
